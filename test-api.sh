@@ -355,7 +355,7 @@ while true; do
       echo "=========================================================="
       pausar
       ;;
-    8) renderizar_graficos_terminal ;;
+    8) ./dashboard_widescreen.sh; pausar ;;
     0) echo "Encerrando central de testes..."; break ;;
     # [ERRO] Simulacao ou verificacao de falha HTTP e blindagem
     *) echo "Modulo invalido!"; sleep 1 ;;

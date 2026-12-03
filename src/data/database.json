@@ -25,145 +25,156 @@
     {
       "id": 1,
       "nome": "Teclado Mecanico",
-      "preco": 150,
+      "preco": 165,
       "quantidade": 20,
       "categoriaId": 1
     },
     {
       "id": 2,
       "nome": "Cadeira Ergonomica",
-      "preco": 850,
+      "preco": 935,
       "quantidade": 5,
       "categoriaId": 2
     },
     {
       "id": 3,
       "nome": "Mouse Gamer Sem Fio",
-      "preco": 189.9,
-      "quantidade": 15,
+      "preco": 208.89,
+      "quantidade": 17,
       "categoriaId": 1
     },
     {
       "id": 4,
       "nome": "Monitor UltraWide 29 Polegadas",
-      "preco": 1299,
+      "preco": 1428.9,
       "quantidade": 8,
       "categoriaId": 3
     },
     {
       "id": 5,
       "nome": "Headset Surround 7.1",
-      "preco": 279.5,
+      "preco": 307.45,
       "quantidade": 12,
       "categoriaId": 1
     },
     {
       "id": 6,
       "nome": "Mesa Escritorio em L",
-      "preco": 640,
+      "preco": 704,
       "quantidade": 4,
       "categoriaId": 2
     },
     {
       "id": 7,
       "nome": "Webcam Full HD 1080p",
-      "preco": 210,
+      "preco": 231,
       "quantidade": 18,
       "categoriaId": 3
     },
     {
       "id": 8,
       "nome": "Mousepad Extra Grande",
-      "preco": 59.9,
+      "preco": 65.89,
       "quantidade": 40,
       "categoriaId": 4
     },
     {
       "id": 9,
       "nome": "Suporte Articulado para Monitor",
-      "preco": 165,
+      "preco": 181.5,
       "quantidade": 14,
       "categoriaId": 4
     },
     {
       "id": 10,
       "nome": "Cabo HDMI 2.1 Ultra High Speed",
-      "preco": 45,
+      "preco": 49.5,
       "quantidade": 50,
       "categoriaId": 4
     },
     {
       "id": 11,
       "nome": "SSD NVMe 1TB PCIe 4.0",
-      "preco": 489.9,
+      "preco": 538.89,
       "quantidade": 25,
       "categoriaId": 5
     },
     {
       "id": 12,
       "nome": "Memoria RAM 16GB DDR4 3200MHz",
-      "preco": 260,
+      "preco": 286,
       "quantidade": 30,
       "categoriaId": 5
     },
     {
       "id": 13,
       "nome": "Placa de Video RTX 4060 8GB",
-      "preco": 2199,
+      "preco": 2418.9,
       "quantidade": 6,
       "categoriaId": 5
     },
     {
       "id": 14,
       "nome": "Fonte Modular 650W 80 Plus Bronze",
-      "preco": 379,
+      "preco": 416.9,
       "quantidade": 11,
       "categoriaId": 5
     },
     {
       "id": 15,
       "nome": "Gabinete Mid Tower Vidro Temperado",
-      "preco": 320,
+      "preco": 352,
       "quantidade": 9,
       "categoriaId": 5
     },
     {
       "id": 16,
       "nome": "Monitor Gamer 24 Polegadas 144Hz",
-      "preco": 949,
+      "preco": 1043.9,
       "quantidade": 10,
       "categoriaId": 3
     },
     {
       "id": 17,
       "nome": "Microfone Condensador USB",
-      "preco": 299,
+      "preco": 328.9,
       "quantidade": 13,
       "categoriaId": 1
     },
     {
       "id": 18,
       "nome": "Hub USB-C 7 em 1",
-      "preco": 135,
+      "preco": 148.5,
       "quantidade": 22,
       "categoriaId": 4
     },
     {
       "id": 19,
       "nome": "Apoio Ergonomico para Pes",
-      "preco": 89.9,
+      "preco": 98.89,
       "quantidade": 17,
       "categoriaId": 2
     },
     {
       "id": 20,
       "nome": "Luminaria de Mesa LED Articulada",
-      "preco": 115,
+      "preco": 126.5,
       "quantidade": 19,
       "categoriaId": 2
     }
   ],
   "movimentacoes": [
+    {
+      "id": 3,
+      "produtoId": 3,
+      "produtoNome": "Mouse Gamer Sem Fio",
+      "tipo": "ENTRADA",
+      "quantidade": 2,
+      "saldoAnterior": 15,
+      "saldoAtual": 17,
+      "observacao": "Movimentacao padrao",
+      "data": "2026-12-03T13:15:18.810Z"
+    },
     {
       "id": 2,
       "produtoId": 13,
@@ -187,7 +198,7 @@
       "data": "2026-11-19T13:36:23.220Z"
     }
   ],
-  "proximoIdCategoria": 6,
-  "proximoIdProduto": 21,
-  "proximoIdMovimentacao": 3
+  "proximoIdCategoria": 7,
+  "proximoIdProduto": 22,
+  "proximoIdMovimentacao": 4
 }
