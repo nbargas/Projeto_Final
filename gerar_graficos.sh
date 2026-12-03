@@ -4,7 +4,7 @@ export LC_NUMERIC=C
 # GRAFICOS DE BARRAS EM BASH PURO — DESAFIO BONUS SENAI
 # ==============================================================================
 
-URL="http://10.85.198.243:1414"
+URL="http://localhost:1414"
 
 if [ -n "$NO_COLOR" ]; then
   C_CIANO=""; C_BRANCO=""; C_VERM=""; C_AMAR=""; C_VERD=""; C_RESET=""

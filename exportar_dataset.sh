@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # [FLUXO] Definindo endpoint de origem e arquivo CSV de destino
-API_URL="http://10.85.198.243:1414/produtos?limit=1000"
+API_URL="http://localhost:1414/produtos?limit=1000"
 CSV_OUT="dataset_analitico.csv"
 
 echo -e "\033[1;34m[FLUXO] Extraindo dados brutos da API...\033[0m"

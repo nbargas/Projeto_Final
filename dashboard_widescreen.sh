@@ -2,7 +2,7 @@
 export LC_NUMERIC=C
 clear
 
-URL="http://10.85.198.243:1414"
+URL="http://localhost:1414"
 
 # [FLUXO] Coleta produtos e categorias diretamente da API REST
 PRODS_JSON=$(curl -s "$URL/produtos?limit=1000")

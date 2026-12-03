@@ -4,7 +4,7 @@
 # Extract ([FLUXO]) -> Transform ([TRANSF]) -> Load (dataset_analitico.csv)
 # ==============================================================================
 
-URL="http://10.85.198.243:1414"
+URL="http://localhost:1414"
 ARQUIVO_CSV="dataset_analitico.csv"
 
 echo -e "\033[1;34m[FLUXO] 1. EXTRACT — Extraindo dados brutos da API ($URL)...\033[0m"
