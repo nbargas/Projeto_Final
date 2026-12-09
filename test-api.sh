@@ -1,5 +1,5 @@
 #!/bin/bash
-if curl -s --max-time 1 http://localhost:1414/produtos >/dev/null 2>&1; then URL="http://localhost:1414"; else URL="http://10.85.198.243:1414"; fi
+URL="http://localhost:1414"
 
 renderizar_graficos_terminal() {
   clear
@@ -344,12 +344,12 @@ while true; do
       echo ""
       # [FLUXO] Verifica se o servidor Genesis esta online e exibe a URL da View
       if curl -s "$URL/health" >/dev/null 2>&1; then
-        echo -e "Status do Servidor : \033[1;32mONLINE (${WEB_HOST:+Cloud Shell :1414}${WEB_HOST:-Genesis :1414})\033[0m"
+        echo -e "Status do Servidor : \033[1;32mONLINE (Genesis :1414)\033[0m"
       else
         echo -e "Status do Servidor : \033[1;33mOFFLINE (Inicie com: node index.js)\033[0m"
       fi
       echo ""
-      echo -e "Acesse no navegador: \033[1;36m$( [ -n "$WEB_HOST" ] && echo "https://1414-${WEB_HOST}/grafico" || echo "${URL}/grafico" )\033[0m
+      echo -e "Acesse no navegador: \033[1;36m$([ -n "$WEB_HOST" ] && printf "https://1414-%s/grafico" "$WEB_HOST" || printf "%s/grafico" "$URL")\033[0m"
       echo ""
       echo "Dica: Segure CTRL e clique no link acima para abrir direto!"
       echo "=========================================================="
