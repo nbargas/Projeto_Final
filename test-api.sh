@@ -349,7 +349,7 @@ while true; do
         echo -e "Status do Servidor : \033[1;33mOFFLINE (Inicie com: node index.js)\033[0m"
       fi
       echo ""
-      echo -e "Acesse no navegador: \033[1;36m${WEB_HOST:+https://1414-$WEB_HOST/grafico}${WEB_HOST:-${URL}/grafico}\033[0m"
+      echo -e "Acesse no navegador: \033[1;36m$( [ -n "$WEB_HOST" ] && echo "https://1414-${WEB_HOST}/grafico" || echo "${URL}/grafico" )\033[0m
       echo ""
       echo "Dica: Segure CTRL e clique no link acima para abrir direto!"
       echo "=========================================================="
