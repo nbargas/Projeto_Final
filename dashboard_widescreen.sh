@@ -2,7 +2,7 @@
 export LC_NUMERIC=C
 clear
 
-URL="http://localhost:1414"
+if curl -s --max-time 1 http://localhost:1414/produtos >/dev/null 2>&1; then URL="http://localhost:1414"; else URL="http://10.85.198.243:1414"; fi
 
 # [FLUXO] Coleta produtos e categorias diretamente da API REST
 PRODS_JSON=$(curl -s "$URL/produtos?limit=1000")

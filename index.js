@@ -5,7 +5,7 @@ const produtoRoutes = require('./src/routes/produtoRoutes');
 const { globalErrorHandler } = require('./src/middlewares/errorHandler');
 
 const app = express();
-const PORT = 1414;
+const PORT = (process.env.PORT || 1414);
 
 // [FLUXO] Entrada de dados, roteamento HTTP ou leitura da base
 app.use(express.json({ limit: '100kb' }));
@@ -92,7 +92,7 @@ app.get('/api/v1/dashboard', (req, res) => {
 
   const payload = {
     projeto: "API Controle de Estoque — SENAI",
-    servidor: "Genesis (10.85.198.243:1414)",
+    servidor: "Genesis (10.85.198.243:(process.env.PORT || 1414))",
     kpis: {
       totalProdutos: produtos.length,
       unidadesEmEstoque: produtos.reduce((s, p) => s + p.quantidade, 0),
@@ -125,7 +125,7 @@ app.get('/api/v1/dashboard', (req, res) => {
   <html lang="pt-BR"><head><meta charset="UTF-8"><title>Dashboard API — SENAI</title></head>
   <body style="background:#0f172a;color:#f8fafc;font-family:sans-serif;padding:30px;max-width:900px;margin:auto">
     <h1 style="color:#38bdf8">Dashboard Analitico — /api/v1/dashboard</h1>
-    <p style="color:#94a3b8">Servidor Genesis (10.85.198.243:1414) | Desafio Bonus SENAI</p>
+    <p style="color:#94a3b8">Servidor Genesis (10.85.198.243:(process.env.PORT || 1414)) | Desafio Bonus SENAI</p>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:25px 0">
       <div style="background:#1e293b;padding:15px;border-radius:10px"><small>Produtos</small><h2>${payload.kpis.totalProdutos}</h2></div>
       <div style="background:#1e293b;padding:15px;border-radius:10px"><small>Unidades</small><h2>${payload.kpis.unidadesEmEstoque}</h2></div>
