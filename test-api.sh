@@ -101,17 +101,17 @@ submenu_categorias() {
 
 while true; do
     clear
-    echo "===================================================="
-    echo "   [1] GESTAO DE CATEGORIAS (6 OPERACOES)           "
-    echo "===================================================="
-    echo "  [1] Listar todas as Categorias (com contagem)"
-    echo "  [2] Buscar Categoria por Nome"
-    echo "  [3] Detalhar Categoria por ID (com seus produtos)"
-    echo "  [4] Cadastrar nova Categoria (POST)"
-    echo "  [5] Renomear Categoria existente (PUT)"
-    echo "  [6] Excluir Categoria vazia (DELETE)"
-    echo "  [0] Voltar ao Menu Principal"
-    echo "===================================================="
+  echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1] GESTAO DE CATEGORIAS (6 OPERACOES)\033[0m                            \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mListar todas as Categorias (com contagem)\033[0m                     \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mBuscar Categoria por Nome\033[0m                                     \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mDetalhar Categoria por ID (com seus produtos)\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mCadastrar nova Categoria (POST)\033[0m                               \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mRenomear Categoria existente (PUT)\033[0m                            \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mExcluir Categoria vazia (DELETE)\033[0m                              \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
     read -p "Escolha uma opcao: " op; echo ""
     case "$op" in
@@ -136,19 +136,19 @@ while true; do
 submenu_consultas_produtos() {
   while true; do
     clear
-    echo "===================================================="
-    echo "   [2] CONSULTAS E FILTROS DE PRODUTOS (8 OPCOES)   "
-    echo "===================================================="
-    echo "  [1] Listar todos os Produtos (GET)"
-    echo "  [2] Buscar Produto especifico por ID (GET /:id)"
-    echo "  [3] Buscar Produto por Nome (ex: Monitor, Teclado)"
-    echo "  [4] Filtrar Produtos por Categoria"
-    echo "  [5] Filtrar Produtos por Faixa de Preco (Min/Max)"
-    echo "  [6] Ordenar Produtos por Preco (Menor -> Maior)"
-    echo "  [7] Ordenar Produtos por Preco (Maior -> Menor)"
-    echo "  [8] Listar Produtos Paginados (Pagina e Limite)"
-    echo "  [0] Voltar ao Menu Principal"
-    echo "===================================================="
+  echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2] CONSULTAS E FILTROS DE PRODUTOS (8 OPCOES)\033[0m                    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mListar todos os Produtos (GET)\033[0m                                \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mBuscar Produto especifico por ID (GET /:id)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mBuscar Produto por Nome (ex: Monitor, Teclado)\033[0m                \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mFiltrar Produtos por Categoria\033[0m                                \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mFiltrar Produtos por Faixa de Preco (Min/Max)\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mOrdenar Produtos por Preco (Menor -> Maior)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[7]\033[0m \033[1;37mOrdenar Produtos por Preco (Maior -> Menor)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[8]\033[0m \033[1;37mListar Produtos Paginados (Pagina e Limite)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
     read -p "Escolha uma opcao: " op; echo ""
     case "$op" in
@@ -177,17 +177,17 @@ submenu_consultas_produtos() {
 submenu_crud_produtos() {
   while true; do
     clear
-    echo "===================================================="
-    echo "   [3] CADASTRO E EDICAO DE PRODUTOS (6 OPCOES)     "
-    echo "===================================================="
-    echo "  [1] Cadastrar novo Produto (POST)"
-    echo "  [2] Atualizar Produto completo (PUT)"
-    echo "  [3] Atualizar apenas Preco do Produto (PATCH)"
-    echo "  [4] Atualizar apenas Nome do Produto (PATCH)"
-    echo "  [5] Atualizar apenas Categoria do Produto (PATCH)"
-    echo "  [6] Excluir Produto definitivamente (DELETE)"
-    echo "  [0] Voltar ao Menu Principal"
-    echo "===================================================="
+  echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3] CADASTRO E EDICAO DE PRODUTOS (6 OPCOES)\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mCadastrar novo Produto (POST)\033[0m                                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mAtualizar Produto completo (PUT)\033[0m                              \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mAtualizar apenas Preco do Produto (PATCH)\033[0m                     \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mAtualizar apenas Nome do Produto (PATCH)\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mAtualizar apenas Categoria do Produto (PATCH)\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mExcluir Produto definitivamente (DELETE)\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
     read -p "Escolha uma opcao: " op; echo ""
     case "$op" in
@@ -212,16 +212,16 @@ submenu_crud_produtos() {
 submenu_estoque() {
   while true; do
     clear
-    echo "===================================================="
-    echo "   [4] MOVIMENTACAO DE ESTOQUE E PRECOS (5 OPCOES)  "
-    echo "===================================================="
-    echo "  [1] Registrar ENTRADA de mercadoria (+ Estoque)"
-    echo "  [2] Registrar SAIDA / Venda (- Estoque)"
-    echo "  [3] Ver Historico completo de Movimentacoes"
-    echo "  [4] Filtrar Historico por Produto especifico"
-    echo "  [5] Aplicar Reajuste Percentual de Precos em Lote"
-    echo "  [0] Voltar ao Menu Principal"
-    echo "===================================================="
+  echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4] MOVIMENTACAO DE ESTOQUE E PRECOS (5 OPCOES)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mRegistrar ENTRADA de mercadoria (+ Estoque)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mRegistrar SAIDA / Venda (- Estoque)\033[0m                           \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mVer Historico completo de Movimentacoes\033[0m                       \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mFiltrar Historico por Produto especifico\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mAplicar Reajuste Percentual de Precos em Lote\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
     read -p "Escolha uma opcao: " op; echo ""
     case "$op" in
@@ -244,15 +244,15 @@ submenu_estoque() {
 submenu_relatorios() {
   while true; do
     clear
-    echo "===================================================="
-    echo "   [5] RELATORIOS GERENCIAIS E AUDITORIA (4 OPCOES) "
-    echo "===================================================="
-    echo "  [1] Dashboard Executivo (Patrimonio, Totais e Resumo)"
-    echo "  [2] Alerta de Estoque Critico (<= 10 unidades)"
-    echo "  [3] Ranking de Produtos com Menor Estoque"
-    echo "  [4] Health Check da API (Status e Uptime)"
-    echo "  [0] Voltar ao Menu Principal"
-    echo "===================================================="
+  echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[5] RELATORIOS GERENCIAIS E AUDITORIA (4 OPCOES)\033[0m                  \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mDashboard Executivo (Patrimonio, Totais e Resumo)\033[0m             \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mAlerta de Estoque Critico (<= 10 unidades)\033[0m                    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mRanking de Produtos com Menor Estoque\033[0m                         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mHealth Check da API (Status e Uptime)\033[0m                         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
     read -p "Escolha uma opcao: " op; echo ""
     case "$op" in
@@ -313,20 +313,37 @@ submenu_seguranca() {
 
 while true; do
   clear
-  echo "===================================================="
-  echo "   CENTRAL DE CONTROLE DA API - PROJETO FINAL       "
-  echo "   (35 Operacoes Integradas em 6 Modulos)           "
-  echo "===================================================="
-  echo "  [1] Gestao de Categorias           (6 opcoes)"
-  echo "  [2] Consultas e Filtros de Produtos (8 opcoes)"
-  echo "  [3] Cadastro e Edicao de Produtos   (6 opcoes)"
-  echo "  [4] Movimentacao de Estoque e Preco (5 opcoes)"
-  echo "  [5] Relatorios e Dashboard          (4 opcoes)"
-  echo "  [6] Testes de Seguranca e Sistema   (6 opcoes)"
-  echo "  [7] Grafico                         (Dashboard Web)"
-  echo "  [8] Graficos no Terminal            (ASCII BI)"
-  echo "  [0] Sair"
-  echo "===================================================="
+  KPI_RAW="\033[1;31m● API OFFLINE (Inicie com ./iniciar.sh)\033[0m"
+  KPI_LEN=39
+  if curl -s --max-time 1 "$URL/produtos?limit=1000" >/tmp/menu_prods.json 2>/dev/null && jq -e . /tmp/menu_prods.json >/dev/null 2>&1; then
+    M_TOT=$(jq -r "(if type == \"array\" then . else (.dados // .produtos // []) end) | length" /tmp/menu_prods.json)
+    M_PAT=$(jq -r "(if type == \"array\" then . else (.dados // .produtos // []) end) | map(.preco * .quantidade) | add // 0" /tmp/menu_prods.json)
+    M_CRIT=$(jq -r "(if type == \"array\" then . else (.dados // .produtos // []) end) | map(select(.quantidade <= 10)) | length" /tmp/menu_prods.json)
+    M_PAT_FMT=$(LC_NUMERIC=C printf "%.2f" "$M_PAT")
+    KPI_TXT="● ONLINE  |  Itens: ${M_TOT}  |  Patrimonio: R$ ${M_PAT_FMT}  |  Criticos: ${M_CRIT}"
+    KPI_LEN=${#KPI_TXT}
+    KPI_RAW="\033[1;32m● ONLINE\033[0m  |  \033[1;37mItens:\033[0m \033[1;36m${M_TOT}\033[0m  |  \033[1;37mPatrimonio:\033[0m \033[1;32mR$ ${M_PAT_FMT}\033[0m  |  \033[1;37mCriticos:\033[0m \033[1;31m${M_CRIT}\033[0m"
+  fi
+  KPI_PAD=$(printf "%$((68 - KPI_LEN))s" "")
+
+  echo -e "\033[1;36m╔══════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37mCENTRAL DE CONTROLE DA API — PROJETO FINAL (SENAI :1414)\033[0m           \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[0;37m35 Operacoes Integradas • Arquitetura MVC • Observabilidade BI\033[0m      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠══════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  ${KPI_RAW}${KPI_PAD}\033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠══════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mGestao de Categorias\033[0m             \033[0;36m(6 opcoes • CRUD)\033[0m              \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mConsultas e Filtros de Produtos\033[0m  \033[0;36m(8 opcoes • Busca & Pag.)\033[0m      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mCadastro e Edicao de Produtos\033[0m    \033[0;36m(6 opcoes • Validacao)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mMovimentacao de Estoque e Preco\033[0m  \033[0;36m(5 opcoes • Reajustes)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mRelatorios e Dashboard\033[0m           \033[0;36m(4 opcoes • Auditoria)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mTestes de Seguranca e Sistema\033[0m    \033[0;36m(6 opcoes • Stress & Erros)\033[0m    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠──────────────────────────────────────────────────────────────────────╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;32m[7]\033[0m \033[1;32mGrafico Interativo Web\033[0m           \033[1;30m(Dashboard Navegador)\033[0m          \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;35m[8]\033[0m \033[1;35mGraficos Full-Screen no Terminal\033[0m \033[1;30m(ASCII BI • 7 Paineis)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠──────────────────────────────────────────────────────────────────────╣\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mSair do Sistema\033[0m                                                  \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚══════════════════════════════════════════════════════════════════════╝\033[0m"
   # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
   read -p "Selecione o modulo desejado: " modulo
   case "$modulo" in
@@ -338,21 +355,21 @@ while true; do
     6) submenu_seguranca ;;
     7)
       clear
-      echo "=========================================================="
-      echo "      DASHBOARD EXECUTIVO & GRAFICOS DE ESTOQUE"
-      echo "=========================================================="
-      echo ""
+  echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37mDASHBOARD EXECUTIVO & GRAFICOS DE ESTOQUE\033[0m                         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
+  echo -e "\033[1;36m║\033[0m                                                                    \033[1;36m║\033[0m"
       # [FLUXO] Verifica se o servidor Genesis esta online e exibe a URL da View
       if curl -s "$URL/health" >/dev/null 2>&1; then
-        echo -e "Status do Servidor : \033[1;32mONLINE (Genesis :1414)\033[0m"
+  echo -e "\033[1;36m║\033[0m  Status do Servidor : \033[1;32mONLINE (Genesis :1414)\033[0m      \033[1;36m║\033[0m"
       else
-        echo -e "Status do Servidor : \033[1;33mOFFLINE (Inicie com: node index.js)\033[0m"
+  echo -e "\033[1;36m║\033[0m  Status do Servidor : \033[1;33mOFFLINE (Inicie com: node index.js)\033[0m\033[1;36m║\033[0m"
       fi
-      echo ""
-      echo -e "Acesse no navegador: \033[1;36mhttp://10.85.198.243:1414/grafico\033[0m"
-      echo ""
-      echo "Dica: Segure CTRL e clique no link acima para abrir direto!"
-      echo "=========================================================="
+  echo -e "\033[1;36m║\033[0m                                                                    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  Acesse no navegador: \033[1;36mhttp://10.85.198.243:1414/grafico\033[0m\033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m                                                                    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  Dica: Segure CTRL e clique no link acima para abrir direto!       \033[1;36m║\033[0m"
+  echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
       pausar
       ;;
     8) ./dashboard_widescreen.sh; pausar ;;
