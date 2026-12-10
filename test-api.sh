@@ -352,6 +352,7 @@ while true; do
       echo -e "Acesse no navegador: \033[1;36m$([ -n "$WEB_HOST" ] && printf "https://1414-%s/grafico" "$WEB_HOST" || printf "%s/grafico" "$URL")\033[0m"
       echo ""
       echo "Dica: Segure CTRL e clique no link acima para abrir direto!"
+      ./dashboard_widescreen.sh
       echo "=========================================================="
       pausar
       ;;
