@@ -46,7 +46,7 @@ C1+=("$(printf "%-64s" "[1] ESTOQUE FISICO POR PRODUTO (Normal vs Critico <=10)"
 C1+=("----------------------------------------------------------------")
 
 while IFS="|" read -r NOME QTD LEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$LEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$LEN" 2>/dev/null))
   PAD=$(printf "%$((30 - LEN))s" "")
   if [ "$QTD" -le 10 ]; then
     C1+=("$(printf "%-22s | \033[1;31m%s\033[0m%s %3s un." "$NOME" "$BARRA" "$PAD" "$QTD")")
@@ -67,7 +67,7 @@ C2+=("$(printf "%-64s" "[2] PATRIMONIO FINANCEIRO POR CATEGORIA (R$)")")
 C2+=("----------------------------------------------------------------")
 
 while IFS="|" read -r CAT_NOME VAL LEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$LEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$LEN" 2>/dev/null))
   PAD=$(printf "%$((25 - LEN))s" "")
   C2+=("$(printf "%-22s | \033[1;32m%s\033[0m%s R$ %9.2f" "$CAT_NOME" "$BARRA" "$PAD" "$VAL")")
 done < <(jq -n -r --argjson p "$PRODS_JSON" --argjson c "$CATS_JSON" '
@@ -88,7 +88,7 @@ C2+=("$(printf "%-64s" "[3] TOP 10 PRODUTOS DE MAIOR PATRIMONIO EM ESTOQUE (R$)"
 C2+=("----------------------------------------------------------------")
 
 while IFS="|" read -r P_NOME P_VAL LEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$LEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$LEN" 2>/dev/null))
   PAD=$(printf "%$((25 - LEN))s" "")
   C2+=("$(printf "%-22s | \033[0;37m%s\033[0m%s R$ %9.2f" "$P_NOME" "$BARRA" "$PAD" "$P_VAL")")
 done < <(echo "$PRODS_JSON" | jq -r '
@@ -108,7 +108,7 @@ C3+=("$(printf "%-64s" "[4] TOP 10 MAIORES PRECOS UNITARIOS DO CATALOGO (R$)")")
 C3+=("----------------------------------------------------------------")
 
 while IFS="|" read -r U_NOME U_VAL LEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$LEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$LEN" 2>/dev/null))
   PAD=$(printf "%$((25 - LEN))s" "")
   C3+=("$(printf "%-22s | \033[0;37m%s\033[0m%s R$ %9.2f" "$U_NOME" "$BARRA" "$PAD" "$U_VAL")")
 done < <(echo "$PRODS_JSON" | jq -r '
@@ -131,9 +131,9 @@ if [ "$TOTAL" -gt 0 ]; then
 fi
 L_OK=$((PCT_OK * 25 / 100))
 L_CRIT=$((PCT_CRIT * 25 / 100))
-B_OK=$(printf "%0.s█" $(seq 1 "$L_OK" 2>/dev/null))
+B_OK=$(printf "%0.s━" $(seq 1 "$L_OK" 2>/dev/null))
 P_OK=$(printf "%$((25 - L_OK))s" "")
-B_CRIT=$(printf "%0.s█" $(seq 1 "$L_CRIT" 2>/dev/null))
+B_CRIT=$(printf "%0.s━" $(seq 1 "$L_CRIT" 2>/dev/null))
 P_CRIT=$(printf "%$((25 - L_CRIT))s" "")
 
 C3+=("$(printf "%-22s | \033[1;32m%s\033[0m%s %3s%% (%2s it)" "Estoque Saudavel (>10)" "$B_OK" "$P_OK" "$PCT_OK" "$NORMAIS")")
@@ -145,9 +145,9 @@ LOG_TOT=$((LOG_OK + LOG_ERR))
 [ "$LOG_TOT" -eq 0 ] && LOG_TOT=1
 L_LOK=$((LOG_OK * 25 / LOG_TOT))
 L_LERR=$((LOG_ERR * 25 / LOG_TOT))
-BL_OK=$(printf "%0.s█" $(seq 1 "$L_LOK" 2>/dev/null))
+BL_OK=$(printf "%0.s━" $(seq 1 "$L_LOK" 2>/dev/null))
 PL_OK=$(printf "%$((25 - L_LOK))s" "")
-BL_ERR=$(printf "%0.s█" $(seq 1 "$L_LERR" 2>/dev/null))
+BL_ERR=$(printf "%0.s━" $(seq 1 "$L_LERR" 2>/dev/null))
 PL_ERR=$(printf "%$((25 - L_LERR))s" "")
 
 C3+=("$(printf "%-22s | \033[90m%s\033[0m%s %3s reqs" "Logs HTTP 200 (OK)" "$BL_OK" "$PL_OK" "$LOG_OK")")
@@ -197,7 +197,7 @@ jq -n -r --argjson p "$PRODS_JSON" --argjson c "$CATS_JSON" '
   (((.qtd * 100) / $totUn) | floor) as $pct |
   "\(.nome[0:24])|\(.qtd)|\($pct)|\(if $len < 1 and .qtd > 0 then 1 else $len end)"
 ' | while IFS="|" read -r CNOME CQTD CPCT CLEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$CLEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$CLEN" 2>/dev/null))
   PAD=$(printf "%$((145 - CLEN))s" "")
   printf "  %-24s | \033[90m%s\033[0m%s %4s un. (%2s%%)\n" "$CNOME" "$BARRA" "$PAD" "$CQTD" "$CPCT"
 done
@@ -213,7 +213,7 @@ B_ESQ+=("$(printf "%-98s" "[7A] CURVA ABC — CONCENTRACAO DE CAPITAL POR FAIXA 
 B_ESQ+=("--------------------------------------------------------------------------------------------------")
 
 while IFS="|" read -r FAIXA QTD_IT VAL PCT LEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$LEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$LEN" 2>/dev/null))
   PAD=$(printf "%$((42 - LEN))s" "")
   B_ESQ+=("$(printf "%-28s | \033[1;37m%s\033[0m%s %2s itens | R$ %9.2f (%2s%%)" "$FAIXA" "$BARRA" "$PAD" "$QTD_IT" "$VAL" "$PCT")")
 done < <(echo "$PRODS_JSON" | jq -r '
@@ -237,7 +237,7 @@ B_DIR+=("$(printf "%-98s" "[7B] RADAR DE REPOSICAO URGENTE — ITENS EM ALERTA C
 B_DIR+=("--------------------------------------------------------------------------------------------------")
 
 while IFS="|" read -r R_NOME R_QTD R_PRECO LEN; do
-  BARRA=$(printf "%0.s█" $(seq 1 "$LEN" 2>/dev/null))
+  BARRA=$(printf "%0.s━" $(seq 1 "$LEN" 2>/dev/null))
   PAD=$(printf "%$((38 - LEN))s" "")
   B_DIR+=("$(printf "%-25s | \033[1;31m%s\033[0m%s %2s/10 un. | R$ %7.2f/un" "$R_NOME" "$BARRA" "$PAD" "$R_QTD" "$R_PRECO")")
 done < <(echo "$PRODS_JSON" | jq -r '
