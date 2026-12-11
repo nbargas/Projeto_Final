@@ -33,11 +33,11 @@ renderizar_graficos_terminal() {
   IFS="|" read -r TOTAL UNIDADES PATRIMONIO CRITICOS MAX_QTD <<< "$RESUMO"
   local NORMAIS=$((TOTAL - CRITICOS))
 
-  echo -e "\n\033[1;33m[1] INDICADORES EXECUTIVOS (KPIs)\033[0m"
+  echo -e "\n\033[1;37m[1] INDICADORES EXECUTIVOS (KPIs)\033[0m"
   printf "  Patrimonio Total : \033[1;32mR$ %.2f\033[0m   |   Produtos Ativos : \033[1;36m%s itens\033[0m\n" "$PATRIMONIO" "$TOTAL"
   printf "  Volume Fisico    : \033[1;37m%s unidades\033[0m   |   Alerta Critico  : \033[1;31m%s itens (<= 10)\033[0m\n" "$UNIDADES" "$CRITICOS"
 
-  echo -e "\n\033[1;33m[2] NIVEL DE ESTOQUE POR PRODUTO (\033[1;36m■ Normal\033[0m  \033[1;31m■ Critico <= 10\033[0m)\033[0m"
+  echo -e "\n\033[1;37m[2] NIVEL DE ESTOQUE POR PRODUTO (\033[1;36m■ Normal\033[0m  \033[1;31m■ Critico <= 10\033[0m)\033[0m"
   echo "  ----------------------------------------------------------------------"
   # [TRANSF] Gera barras proporcionais de ate 32 blocos para cada produto
   echo "$PRODS_JSON" | jq -r --argjson max "$MAX_QTD" '
@@ -53,7 +53,7 @@ renderizar_graficos_terminal() {
     fi
   done
 
-  echo -e "\n\033[1;33m[3] PATRIMONIO FINANCEIRO POR CATEGORIA (R$)\033[0m"
+  echo -e "\n\033[1;37m[3] PATRIMONIO FINANCEIRO POR CATEGORIA (R$)\033[0m"
   echo "  ----------------------------------------------------------------------"
   # [TRANSF] Agrupa produtos por categoria e calcula barra proporcional ao valor financeiro
   jq -n --argjson p "$PRODS_JSON" --argjson c "$CATS_JSON" '
@@ -72,7 +72,7 @@ renderizar_graficos_terminal() {
     printf "  %-24s | \033[1;32m%-28s\033[0m R$ %9.2f\n" "$CAT_NOME" "$BARRA" "$VAL"
   done
 
-  echo -e "\n\033[1;33m[4] SAUDE DO INVENTARIO (SAUDAVEIS vs CRITICOS)\033[0m"
+  echo -e "\n\033[1;37m[4] SAUDE DO INVENTARIO (SAUDAVEIS vs CRITICOS)\033[0m"
   echo "  ----------------------------------------------------------------------"
   local PCT_OK=0
   local PCT_CRIT=0
@@ -104,12 +104,12 @@ while true; do
   echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;37m[1] GESTAO DE CATEGORIAS (6 OPERACOES)\033[0m                            \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mListar todas as Categorias (com contagem)\033[0m                     \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mBuscar Categoria por Nome\033[0m                                     \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mDetalhar Categoria por ID (com seus produtos)\033[0m                 \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mCadastrar nova Categoria (POST)\033[0m                               \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mRenomear Categoria existente (PUT)\033[0m                            \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mExcluir Categoria vazia (DELETE)\033[0m                              \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1]\033[0m \033[1;37mListar todas as Categorias (com contagem)\033[0m                     \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2]\033[0m \033[1;37mBuscar Categoria por Nome\033[0m                                     \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3]\033[0m \033[1;37mDetalhar Categoria por ID (com seus produtos)\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4]\033[0m \033[1;37mCadastrar nova Categoria (POST)\033[0m                               \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[5]\033[0m \033[1;37mRenomear Categoria existente (PUT)\033[0m                            \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[6]\033[0m \033[1;37mExcluir Categoria vazia (DELETE)\033[0m                              \033[1;36m║\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
@@ -139,14 +139,14 @@ submenu_consultas_produtos() {
   echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;37m[2] CONSULTAS E FILTROS DE PRODUTOS (8 OPCOES)\033[0m                    \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mListar todos os Produtos (GET)\033[0m                                \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mBuscar Produto especifico por ID (GET /:id)\033[0m                   \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mBuscar Produto por Nome (ex: Monitor, Teclado)\033[0m                \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mFiltrar Produtos por Categoria\033[0m                                \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mFiltrar Produtos por Faixa de Preco (Min/Max)\033[0m                 \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mOrdenar Produtos por Preco (Menor -> Maior)\033[0m                   \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[7]\033[0m \033[1;37mOrdenar Produtos por Preco (Maior -> Menor)\033[0m                   \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[8]\033[0m \033[1;37mListar Produtos Paginados (Pagina e Limite)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1]\033[0m \033[1;37mListar todos os Produtos (GET)\033[0m                                \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2]\033[0m \033[1;37mBuscar Produto especifico por ID (GET /:id)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3]\033[0m \033[1;37mBuscar Produto por Nome (ex: Monitor, Teclado)\033[0m                \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4]\033[0m \033[1;37mFiltrar Produtos por Categoria\033[0m                                \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[5]\033[0m \033[1;37mFiltrar Produtos por Faixa de Preco (Min/Max)\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[6]\033[0m \033[1;37mOrdenar Produtos por Preco (Menor -> Maior)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[7]\033[0m \033[1;37mOrdenar Produtos por Preco (Maior -> Menor)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[8]\033[0m \033[1;37mListar Produtos Paginados (Pagina e Limite)\033[0m                   \033[1;36m║\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
@@ -180,12 +180,12 @@ submenu_crud_produtos() {
   echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;37m[3] CADASTRO E EDICAO DE PRODUTOS (6 OPCOES)\033[0m                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mCadastrar novo Produto (POST)\033[0m                                 \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mAtualizar Produto completo (PUT)\033[0m                              \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mAtualizar apenas Preco do Produto (PATCH)\033[0m                     \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mAtualizar apenas Nome do Produto (PATCH)\033[0m                      \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mAtualizar apenas Categoria do Produto (PATCH)\033[0m                 \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mExcluir Produto definitivamente (DELETE)\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1]\033[0m \033[1;37mCadastrar novo Produto (POST)\033[0m                                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2]\033[0m \033[1;37mAtualizar Produto completo (PUT)\033[0m                              \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3]\033[0m \033[1;37mAtualizar apenas Preco do Produto (PATCH)\033[0m                     \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4]\033[0m \033[1;37mAtualizar apenas Nome do Produto (PATCH)\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[5]\033[0m \033[1;37mAtualizar apenas Categoria do Produto (PATCH)\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[6]\033[0m \033[1;37mExcluir Produto definitivamente (DELETE)\033[0m                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
@@ -215,11 +215,11 @@ submenu_estoque() {
   echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;37m[4] MOVIMENTACAO DE ESTOQUE E PRECOS (5 OPCOES)\033[0m                   \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mRegistrar ENTRADA de mercadoria (+ Estoque)\033[0m                   \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mRegistrar SAIDA / Venda (- Estoque)\033[0m                           \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mVer Historico completo de Movimentacoes\033[0m                       \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mFiltrar Historico por Produto especifico\033[0m                      \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mAplicar Reajuste Percentual de Precos em Lote\033[0m                 \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1]\033[0m \033[1;37mRegistrar ENTRADA de mercadoria (+ Estoque)\033[0m                   \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2]\033[0m \033[1;37mRegistrar SAIDA / Venda (- Estoque)\033[0m                           \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3]\033[0m \033[1;37mVer Historico completo de Movimentacoes\033[0m                       \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4]\033[0m \033[1;37mFiltrar Historico por Produto especifico\033[0m                      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[5]\033[0m \033[1;37mAplicar Reajuste Percentual de Precos em Lote\033[0m                 \033[1;36m║\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
@@ -247,10 +247,10 @@ submenu_relatorios() {
   echo -e "\033[1;36m╔════════════════════════════════════════════════════════════════════╗\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;37m[5] RELATORIOS GERENCIAIS E AUDITORIA (4 OPCOES)\033[0m                  \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠════════════════════════════════════════════════════════════════════╣\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mDashboard Executivo (Patrimonio, Totais e Resumo)\033[0m             \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mAlerta de Estoque Critico (<= 10 unidades)\033[0m                    \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mRanking de Produtos com Menor Estoque\033[0m                         \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mHealth Check da API (Status e Uptime)\033[0m                         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1]\033[0m \033[1;37mDashboard Executivo (Patrimonio, Totais e Resumo)\033[0m             \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2]\033[0m \033[1;37mAlerta de Estoque Critico (<= 10 unidades)\033[0m                    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3]\033[0m \033[1;37mRanking de Produtos com Menor Estoque\033[0m                         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4]\033[0m \033[1;37mHealth Check da API (Status e Uptime)\033[0m                         \033[1;36m║\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mVoltar ao Menu Principal\033[0m                                      \033[1;36m║\033[0m"
   echo -e "\033[1;36m╚════════════════════════════════════════════════════════════════════╝\033[0m"
     # [FLUXO] Envio de requisicao HTTP ou leitura de entrada do usuario
@@ -332,15 +332,15 @@ while true; do
   echo -e "\033[1;36m╠══════════════════════════════════════════════════════════════════════╣\033[0m"
   echo -e "\033[1;36m║\033[0m  ${KPI_RAW}${KPI_PAD}\033[1;36m║\033[0m"
   echo -e "\033[1;36m╠══════════════════════════════════════════════════════════════════════╣\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[1]\033[0m \033[1;37mGestao de Categorias\033[0m             \033[0;36m(6 opcoes • CRUD)\033[0m              \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[2]\033[0m \033[1;37mConsultas e Filtros de Produtos\033[0m  \033[0;36m(8 opcoes • Busca & Pag.)\033[0m      \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[3]\033[0m \033[1;37mCadastro e Edicao de Produtos\033[0m    \033[0;36m(6 opcoes • Validacao)\033[0m         \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[4]\033[0m \033[1;37mMovimentacao de Estoque e Preco\033[0m  \033[0;36m(5 opcoes • Reajustes)\033[0m         \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[5]\033[0m \033[1;37mRelatorios e Dashboard\033[0m           \033[0;36m(4 opcoes • Auditoria)\033[0m         \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;33m[6]\033[0m \033[1;37mTestes de Seguranca e Sistema\033[0m    \033[0;36m(6 opcoes • Stress & Erros)\033[0m    \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[1]\033[0m \033[1;37mGestao de Categorias\033[0m             \033[0;36m(6 opcoes • CRUD)\033[0m              \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[2]\033[0m \033[1;37mConsultas e Filtros de Produtos\033[0m  \033[0;36m(8 opcoes • Busca & Pag.)\033[0m      \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[3]\033[0m \033[1;37mCadastro e Edicao de Produtos\033[0m    \033[0;36m(6 opcoes • Validacao)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[4]\033[0m \033[1;37mMovimentacao de Estoque e Preco\033[0m  \033[0;36m(5 opcoes • Reajustes)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[5]\033[0m \033[1;37mRelatorios e Dashboard\033[0m           \033[0;36m(4 opcoes • Auditoria)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[6]\033[0m \033[1;37mTestes de Seguranca e Sistema\033[0m    \033[0;36m(6 opcoes • Stress & Erros)\033[0m    \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠──────────────────────────────────────────────────────────────────────╣\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;32m[7]\033[0m \033[1;32mGrafico Interativo Web\033[0m           \033[1;30m(Dashboard Navegador)\033[0m          \033[1;36m║\033[0m"
-  echo -e "\033[1;36m║\033[0m  \033[1;35m[8]\033[0m \033[1;35mGraficos Full-Screen no Terminal\033[0m \033[1;30m(ASCII BI • 7 Paineis)\033[0m         \033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  \033[1;37m[8]\033[0m \033[1;37mGraficos Full-Screen no Terminal\033[0m \033[1;30m(ASCII BI • 7 Paineis)\033[0m         \033[1;36m║\033[0m"
   echo -e "\033[1;36m╠──────────────────────────────────────────────────────────────────────╣\033[0m"
   echo -e "\033[1;36m║\033[0m  \033[1;31m[0]\033[0m \033[0;37mSair do Sistema\033[0m                                                  \033[1;36m║\033[0m"
   echo -e "\033[1;36m╚══════════════════════════════════════════════════════════════════════╝\033[0m"
@@ -363,7 +363,7 @@ while true; do
       if curl -s "$URL/health" >/dev/null 2>&1; then
   echo -e "\033[1;36m║\033[0m  Status do Servidor : \033[1;32mONLINE (Genesis :1414)\033[0m      \033[1;36m║\033[0m"
       else
-  echo -e "\033[1;36m║\033[0m  Status do Servidor : \033[1;33mOFFLINE (Inicie com: node index.js)\033[0m\033[1;36m║\033[0m"
+  echo -e "\033[1;36m║\033[0m  Status do Servidor : \033[1;37mOFFLINE (Inicie com: node index.js)\033[0m\033[1;36m║\033[0m"
       fi
   echo -e "\033[1;36m║\033[0m                                                                    \033[1;36m║\033[0m"
   echo -e "\033[1;36m║\033[0m  Acesse no navegador: \033[1;36mhttp://10.85.198.243:1414/grafico\033[0m\033[1;36m║\033[0m"
